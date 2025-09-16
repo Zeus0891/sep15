@@ -24,6 +24,14 @@ model User {
   email       String
   displayName String?
 
+  // Inverse relations
+  sessions             Session[]
+  authFactors          AuthFactor[]
+  passwordResetTokens  PasswordResetToken[]
+  apiKeys              ApiKey[]
+  userDevices          UserDevice[]
+  members              Member[]
+
   @@index([createdAt], type: Brin)
 }
 
@@ -45,6 +53,7 @@ model Session {
 
   // Extras
   userId    String   @db.Uuid
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
   tokenHash String
   expiresAt DateTime @db.Timestamptz
   ip        String?
@@ -71,6 +80,7 @@ model AuthFactor {
   tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
 
   userId              String    @db.Uuid
+  user                User      @relation(fields: [userId], references: [id], onDelete: Cascade)
   type                String
   secretHash          String?
   passkeyCredentialId String?
@@ -97,6 +107,7 @@ model PasswordResetToken {
   tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
 
   userId    String   @db.Uuid
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
   tokenHash String
   expiresAt DateTime @db.Timestamptz
   used      Boolean
@@ -122,6 +133,7 @@ model ApiKey {
   tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
 
   userId  String? @db.Uuid
+  user    User?   @relation(fields: [userId], references: [id], onDelete: Cascade)
   keyHash String
   scope   String?
 
@@ -146,6 +158,7 @@ model UserDevice {
   tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
 
   userId            String    @db.Uuid
+  user              User      @relation(fields: [userId], references: [id], onDelete: Cascade)
   deviceFingerprint String
   lastSeenAt        DateTime? @db.Timestamptz
 
@@ -170,8 +183,12 @@ model Member {
   tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
 
   userId   String  @db.Uuid
+  user     User    @relation(fields: [userId], references: [id], onDelete: Cascade)
   userType String
   title    String?
+
+  // Inverse relations
+  memberRoles MemberRole[]
 
   @@index([createdAt], type: Brin)
   @@index([tenantId, status])
@@ -215,7 +232,10 @@ model MemberRole {
   // Relations
   tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
 
+  memberId      String    @db.Uuid
+  member        Member    @relation(fields: [tenantId, memberId], references: [tenantId, id], onDelete: Cascade)
   roleId        String    @db.Uuid
+  role          Role      @relation(fields: [tenantId, roleId], references: [tenantId, id], onDelete: Cascade)
   effectiveFrom DateTime  @db.Timestamptz
   effectiveTo   DateTime? @db.Timestamptz
 
@@ -265,6 +285,10 @@ model Role {
   code String
   name String
 
+  // Inverse relations
+  memberRoles     MemberRole[]
+  rolePermissions RolePermission[]
+
   @@index([createdAt], type: Brin)
   @@index([tenantId, status])
   @@index([tenantId, deletedAt])
@@ -285,7 +309,10 @@ model RolePermission {
   // Relations
   tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
 
-  permissionId String @db.Uuid
+  roleId       String     @db.Uuid
+  role         Role       @relation(fields: [tenantId, roleId], references: [tenantId, id], onDelete: Cascade)
+  permissionId String     @db.Uuid
+  permission   Permission @relation(fields: [permissionId], references: [id], onDelete: Cascade)
 
   @@index([createdAt], type: Brin)
   @@index([tenantId, status])
@@ -302,6 +329,9 @@ model Permission {
 
   code String
   name String
+
+  // Inverse relations
+  rolePermissions RolePermission[]
 
   @@index([createdAt], type: Brin)
 }
@@ -324,6 +354,9 @@ model ServiceAccount {
   name        String
   description String?
 
+  // Inverse relations
+  serviceAccountKeys ServiceAccountKey[]
+
   @@index([createdAt], type: Brin)
   @@index([tenantId, status])
   @@index([tenantId, deletedAt])
@@ -344,8 +377,10 @@ model ServiceAccountKey {
   // Relations
   tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
 
-  keyHash   String
-  expiresAt DateTime? @db.Timestamptz
+  serviceAccountId String         @db.Uuid
+  serviceAccount   ServiceAccount @relation(fields: [tenantId, serviceAccountId], references: [tenantId, id], onDelete: Cascade)
+  keyHash          String
+  expiresAt        DateTime?      @db.Timestamptz
 
   @@index([createdAt], type: Brin)
   @@index([tenantId, status])
@@ -362,6 +397,9 @@ model IdentityProvider {
 
   providerCode String
   name         String
+
+  // Inverse relations
+  identityProviderConnections IdentityProviderConnection[]
 
   @@index([createdAt], type: Brin)
 }
@@ -381,8 +419,10 @@ model IdentityProviderConnection {
   // Relations
   tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
 
-  providerCode String
-  config       Json
+  identityProviderId String           @db.Uuid
+  identityProvider   IdentityProvider @relation(fields: [identityProviderId], references: [id], onDelete: Cascade)
+  providerCode       String
+  config             Json
 
   @@index([createdAt], type: Brin)
   @@index([tenantId, status])
