@@ -1,0 +1,330 @@
+// ========================================
+// NOTIFICATIONS & WEBHOOKS
+// ========================================
+
+model NotificationTemplate {
+
+  // BT
+  id               String    @id @default(dbgenerated("uuid_generate_v7()")) @db.Uuid
+  status           String    @default("ACTIVE")
+  version          Int       @default(1)
+  createdAt        DateTime  @default(now()) @db.Timestamptz
+  updatedAt        DateTime  @updatedAt @db.Timestamptz
+  tenantId         String    @db.Uuid
+  tenant           Tenant   @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  deletedAt        DateTime? @db.Timestamptz
+  deletedByActorId String?   @db.Uuid
+  createdByActorId String?   @db.Uuid
+  updatedByActorId String?   @db.Uuid
+
+  // Extras
+  templateName      String
+  templateType      String
+  subject           String?
+  body              String
+  isActive          Boolean @default(true)
+  triggerConditions String?
+
+  @@index([createdAt], type: Brin)
+  @@index([tenantId, status])
+  @@index([tenantId, deletedAt])
+
+}
+
+model Notification {
+
+  // BT
+  id               String    @id @default(dbgenerated("uuid_generate_v7()")) @db.Uuid
+  status           String    @default("ACTIVE")
+  version          Int       @default(1)
+  createdAt        DateTime  @default(now()) @db.Timestamptz
+  updatedAt        DateTime  @updatedAt @db.Timestamptz
+  tenantId         String    @db.Uuid
+  tenant           Tenant   @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  deletedAt        DateTime? @db.Timestamptz
+  deletedByActorId String?   @db.Uuid
+  createdByActorId String?   @db.Uuid
+  updatedByActorId String?   @db.Uuid
+
+  // Extras
+  templateId       String?   @db.Uuid
+  recipientId      String    @db.Uuid
+  recipientType    String
+  subject          String?
+  content          String
+  notificationType String
+  statusCode       String
+  sentDate         DateTime? @db.Timestamptz
+  readDate         DateTime? @db.Timestamptz
+
+  @@index([createdAt], type: Brin)
+  @@index([tenantId, status])
+  @@index([tenantId, deletedAt])
+  @@index([recipientId])
+  @@index([notificationType])
+  @@index([sentDate])
+
+}
+
+model Webhook {
+
+  // BT
+  id               String    @id @default(dbgenerated("uuid_generate_v7()")) @db.Uuid
+  status           String    @default("ACTIVE")
+  version          Int       @default(1)
+  createdAt        DateTime  @default(now()) @db.Timestamptz
+  updatedAt        DateTime  @updatedAt @db.Timestamptz
+  tenantId         String    @db.Uuid
+  tenant           Tenant   @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  deletedAt        DateTime? @db.Timestamptz
+  deletedByActorId String?   @db.Uuid
+  createdByActorId String?   @db.Uuid
+  updatedByActorId String?   @db.Uuid
+
+  // Extras
+  webhookName    String
+  webhookUrl     String
+  eventTypes     String
+  secretKey      String?
+  isActive       Boolean @default(true)
+  retryCount     Int     @default(3)
+  timeoutSeconds Int     @default(30)
+
+  @@index([createdAt], type: Brin)
+  @@index([tenantId, status])
+  @@index([tenantId, deletedAt])
+
+}
+
+model WebhookLog {
+
+  // BT
+  id               String    @id @default(dbgenerated("uuid_generate_v7()")) @db.Uuid
+  status           String    @default("ACTIVE")
+  version          Int       @default(1)
+  createdAt        DateTime  @default(now()) @db.Timestamptz
+  updatedAt        DateTime  @updatedAt @db.Timestamptz
+  tenantId         String    @db.Uuid
+  tenant           Tenant   @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  deletedAt        DateTime? @db.Timestamptz
+  deletedByActorId String?   @db.Uuid
+  createdByActorId String?   @db.Uuid
+  updatedByActorId String?   @db.Uuid
+
+  // Extras
+  webhookId      String    @db.Uuid
+  eventType      String
+  payload        String
+  responseStatus Int?
+  responseBody   String?
+  attemptedAt    DateTime  @db.Timestamptz
+  completedAt    DateTime? @db.Timestamptz
+  errorMessage   String?
+
+  @@index([createdAt], type: Brin)
+  @@index([tenantId, status])
+  @@index([tenantId, deletedAt])
+  @@index([webhookId])
+  @@index([attemptedAt])
+
+}
+
+model WebhookDelivery {
+
+  // BT
+  id               String    @id @default(dbgenerated("uuid_generate_v7()")) @db.Uuid
+  status           String    @default("ACTIVE")
+  version          Int       @default(1)
+  createdAt        DateTime  @default(now()) @db.Timestamptz
+  updatedAt        DateTime  @updatedAt @db.Timestamptz
+  tenantId         String    @db.Uuid
+  tenant           Tenant   @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  deletedAt        DateTime? @db.Timestamptz
+  deletedByActorId String?   @db.Uuid
+  createdByActorId String?   @db.Uuid
+  updatedByActorId String?   @db.Uuid
+
+  // Extras
+  webhookEventId    String   @db.Uuid
+  webhookEndpointId String   @db.Uuid
+  attempt           Int
+  statusCode        String
+  httpCode          Int?
+  latencyMs         Int?
+  nextRetryAt       DateTime? @db.Timestamptz
+  deliveredAt       DateTime? @db.Timestamptz
+  responseSnippet   String?  @db.VarChar(2000)
+  errorMessage      String?  @db.VarChar(2000)
+  metadata          Json?
+
+  @@unique([tenantId, webhookEventId, webhookEndpointId, attempt])
+  @@index([tenantId, webhookEventId])
+  @@index([tenantId, webhookEndpointId])
+  @@index([createdAt], type: Brin)
+  @@index([tenantId, status])
+  @@index([tenantId, deletedAt])
+
+}
+
+model NotificationPreference {
+
+  // BT
+  id               String    @id @default(dbgenerated("uuid_generate_v7()")) @db.Uuid
+  status           String    @default("ACTIVE")
+  version          Int       @default(1)
+  createdAt        DateTime  @default(now()) @db.Timestamptz
+  updatedAt        DateTime  @updatedAt @db.Timestamptz
+  tenantId         String    @db.Uuid
+  tenant           Tenant   @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  deletedAt        DateTime? @db.Timestamptz
+  deletedByActorId String?   @db.Uuid
+  createdByActorId String?   @db.Uuid
+  updatedByActorId String?   @db.Uuid
+
+  // Extras
+  userId       String @db.Uuid
+  channelType  String
+  isEnabled    Boolean @default(true)
+  settings     Json?
+
+  @@index([createdAt], type: Brin)
+  @@index([tenantId, status])
+  @@index([tenantId, deletedAt])
+  @@index([userId])
+
+}
+
+model EmailTemplate {
+
+  // BT
+  id               String    @id @default(dbgenerated("uuid_generate_v7()")) @db.Uuid
+  status           String    @default("ACTIVE")
+  version          Int       @default(1)
+  createdAt        DateTime  @default(now()) @db.Timestamptz
+  updatedAt        DateTime  @updatedAt @db.Timestamptz
+  tenantId         String    @db.Uuid
+  tenant           Tenant   @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  deletedAt        DateTime? @db.Timestamptz
+  deletedByActorId String?   @db.Uuid
+  createdByActorId String?   @db.Uuid
+  updatedByActorId String?   @db.Uuid
+
+  // Extras
+  templateName String
+  subject      String
+  body         String
+  isActive     Boolean @default(true)
+
+  @@index([createdAt], type: Brin)
+  @@index([tenantId, status])
+  @@index([tenantId, deletedAt])
+
+}
+
+model WebhookEndpoint {
+
+  // BT
+  id               String    @id @default(dbgenerated("uuid_generate_v7()")) @db.Uuid
+  status           String    @default("ACTIVE")
+  version          Int       @default(1)
+  createdAt        DateTime  @default(now()) @db.Timestamptz
+  updatedAt        DateTime  @updatedAt @db.Timestamptz
+  tenantId         String    @db.Uuid
+  tenant           Tenant   @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  deletedAt        DateTime? @db.Timestamptz
+  deletedByActorId String?   @db.Uuid
+  createdByActorId String?   @db.Uuid
+  updatedByActorId String?   @db.Uuid
+
+  // Extras
+  name        String
+  url         String
+  secret      String?
+  isActive    Boolean @default(true)
+  retryCount  Int     @default(3)
+
+  @@index([createdAt], type: Brin)
+  @@index([tenantId, status])
+  @@index([tenantId, deletedAt])
+
+}
+
+model WebhookEvent {
+
+  // BT
+  id               String    @id @default(dbgenerated("uuid_generate_v7()")) @db.Uuid
+  status           String    @default("ACTIVE")
+  version          Int       @default(1)
+  createdAt        DateTime  @default(now()) @db.Timestamptz
+  updatedAt        DateTime  @updatedAt @db.Timestamptz
+  tenantId         String    @db.Uuid
+  tenant           Tenant   @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  deletedAt        DateTime? @db.Timestamptz
+  deletedByActorId String?   @db.Uuid
+  createdByActorId String?   @db.Uuid
+  updatedByActorId String?   @db.Uuid
+
+  // Extras
+  eventType String
+  payload   String
+  eventStatus String
+
+  @@index([createdAt], type: Brin)
+  @@index([tenantId, status])
+  @@index([tenantId, deletedAt])
+
+}
+
+model OutboxMessage {
+
+  // BT
+  id               String    @id @default(dbgenerated("uuid_generate_v7()")) @db.Uuid
+  status           String    @default("ACTIVE")
+  version          Int       @default(1)
+  createdAt        DateTime  @default(now()) @db.Timestamptz
+  updatedAt        DateTime  @updatedAt @db.Timestamptz
+  tenantId         String    @db.Uuid
+  tenant           Tenant   @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  deletedAt        DateTime? @db.Timestamptz
+  deletedByActorId String?   @db.Uuid
+  createdByActorId String?   @db.Uuid
+  updatedByActorId String?   @db.Uuid
+
+  // Extras
+  messageType String
+  payload     String
+  messageStatus String
+
+  @@index([createdAt], type: Brin)
+  @@index([tenantId, status])
+  @@index([tenantId, deletedAt])
+
+}
+
+model InAppAnnouncement {
+
+  // BT
+  id               String    @id @default(dbgenerated("uuid_generate_v7()")) @db.Uuid
+  status           String    @default("ACTIVE")
+  version          Int       @default(1)
+  createdAt        DateTime  @default(now()) @db.Timestamptz
+  updatedAt        DateTime  @updatedAt @db.Timestamptz
+  tenantId         String    @db.Uuid
+  tenant           Tenant   @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  deletedAt        DateTime? @db.Timestamptz
+  deletedByActorId String?   @db.Uuid
+  createdByActorId String?   @db.Uuid
+  updatedByActorId String?   @db.Uuid
+
+  // Extras
+  title       String
+  content     String
+  isActive    Boolean @default(true)
+  startDate   DateTime? @db.Timestamptz
+  endDate     DateTime? @db.Timestamptz
+
+  @@index([createdAt], type: Brin)
+  @@index([tenantId, status])
+  @@index([tenantId, deletedAt])
+
+}

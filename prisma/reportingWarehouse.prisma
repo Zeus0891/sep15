@@ -1,0 +1,58 @@
+// ========================================
+// REPORTING WAREHOUSE
+// ========================================
+
+model SnapshotCube {
+
+  // BT
+  id               String    @id @default(dbgenerated("uuid_generate_v7()")) @db.Uuid
+  status           String    @default("ACTIVE")
+  version          Int       @default(1)
+  createdAt        DateTime  @default(now()) @db.Timestamptz
+  updatedAt        DateTime  @updatedAt @db.Timestamptz
+  tenantId         String    @db.Uuid
+  tenant           Tenant   @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  deletedAt        DateTime? @db.Timestamptz
+  deletedByActorId String?   @db.Uuid
+  createdByActorId String?   @db.Uuid
+  updatedByActorId String?   @db.Uuid
+
+  // Extras
+  cubeName     String
+  cubeType     String
+  description  String?
+  isActive     Boolean @default(true)
+
+  @@index([createdAt], type: Brin)
+  @@index([tenantId, status])
+  @@index([tenantId, deletedAt])
+
+}
+
+model SnapshotCubePartition {
+
+  // BT
+  id               String    @id @default(dbgenerated("uuid_generate_v7()")) @db.Uuid
+  status           String    @default("ACTIVE")
+  version          Int       @default(1)
+  createdAt        DateTime  @default(now()) @db.Timestamptz
+  updatedAt        DateTime  @updatedAt @db.Timestamptz
+  tenantId         String    @db.Uuid
+  tenant           Tenant   @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  deletedAt        DateTime? @db.Timestamptz
+  deletedByActorId String?   @db.Uuid
+  createdByActorId String?   @db.Uuid
+  updatedByActorId String?   @db.Uuid
+
+  // Extras
+  snapshotCubeId String   @db.Uuid
+  partitionKey   String
+  data           Json?
+  recordCount    Int?
+
+  @@index([createdAt], type: Brin)
+  @@index([tenantId, status])
+  @@index([tenantId, deletedAt])
+  @@index([snapshotCubeId])
+
+}

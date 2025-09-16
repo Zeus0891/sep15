@@ -1,0 +1,128 @@
+/// FINANCIAL LEDGER & TAX
+
+model GLAccount {
+  // BT
+  id               String    @id @default(dbgenerated("uuid_generate_v7()")) @db.Uuid
+  status           String    @default("ACTIVE")
+  version          Int       @default(1)
+  createdAt        DateTime  @default(now()) @db.Timestamptz
+  updatedAt        DateTime  @updatedAt @db.Timestamptz
+  tenantId         String    @db.Uuid
+  deletedAt        DateTime? @db.Timestamptz
+  deletedByActorId String?   @db.Uuid
+  createdByActorId String?   @db.Uuid
+  updatedByActorId String?   @db.Uuid
+
+  // Relations
+  tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  // Extras
+  code     String
+  name     String
+  typeCode String
+
+  @@index([createdAt], type: Brin)
+  @@index([tenantId, status])
+  @@index([tenantId, deletedAt])
+}
+
+model JournalEntry {
+  // BT
+  id               String    @id @default(dbgenerated("uuid_generate_v7()")) @db.Uuid
+  status           String    @default("ACTIVE")
+  version          Int       @default(1)
+  createdAt        DateTime  @default(now()) @db.Timestamptz
+  updatedAt        DateTime  @updatedAt @db.Timestamptz
+  tenantId         String    @db.Uuid
+  deletedAt        DateTime? @db.Timestamptz
+  deletedByActorId String?   @db.Uuid
+  createdByActorId String?   @db.Uuid
+  updatedByActorId String?   @db.Uuid
+
+  // Relations
+  tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  // Extras
+  entryNo   String
+  postedAt  DateTime @db.Timestamptz
+  memo      String?
+
+  @@index([createdAt], type: Brin)
+  @@index([tenantId, status])
+  @@index([tenantId, deletedAt])
+}
+
+model JournalLine {
+  // BT
+  id               String    @id @default(dbgenerated("uuid_generate_v7()")) @db.Uuid
+  status           String    @default("ACTIVE")
+  version          Int       @default(1)
+  createdAt        DateTime  @default(now()) @db.Timestamptz
+  updatedAt        DateTime  @updatedAt @db.Timestamptz
+  tenantId         String    @db.Uuid
+  deletedAt        DateTime? @db.Timestamptz
+  deletedByActorId String?   @db.Uuid
+  createdByActorId String?   @db.Uuid
+  updatedByActorId String?   @db.Uuid
+
+  // Relations
+  tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  // Extras
+  glAccountId String  @db.Uuid
+  debit       Decimal?
+  credit      Decimal?
+  currency    String?
+
+  @@index([createdAt], type: Brin)
+  @@index([tenantId, status])
+  @@index([tenantId, deletedAt])
+}
+
+model TaxRate {
+  // BG
+  id        String   @id @default(dbgenerated("uuid_generate_v7()")) @db.Uuid
+  status    String   @default("ACTIVE")
+  version   Int      @default(1)
+  createdAt DateTime @default(now()) @db.Timestamptz
+  updatedAt DateTime @updatedAt @db.Timestamptz
+
+  // Extras
+  jurisdictionCode String
+  taxCode          String
+  rate             Decimal
+
+  @@index([createdAt], type: Brin)
+}
+
+model TaxJurisdiction {
+  // BG
+  id        String   @id @default(dbgenerated("uuid_generate_v7()")) @db.Uuid
+  status    String   @default("ACTIVE")
+  version   Int      @default(1)
+  createdAt DateTime @default(now()) @db.Timestamptz
+  updatedAt DateTime @updatedAt @db.Timestamptz
+
+  // Extras
+  code String
+  name String
+
+  @@index([createdAt], type: Brin)
+}
+
+model CurrencyRate {
+  // BG
+  id        String   @id @default(dbgenerated("uuid_generate_v7()")) @db.Uuid
+  status    String   @default("ACTIVE")
+  version   Int      @default(1)
+  createdAt DateTime @default(now()) @db.Timestamptz
+  updatedAt DateTime @updatedAt @db.Timestamptz
+
+  // Extras
+  fromCurrency String
+  toCurrency   String
+  rate         Decimal
+  asOf         DateTime @db.Date
+
+  @@index([createdAt], type: Brin)
+}

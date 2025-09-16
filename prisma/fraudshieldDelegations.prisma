@@ -1,0 +1,229 @@
+/// FRAUDSHIELD & DELEGATIONS
+
+model FraudPolicy {
+  // BT
+  id               String    @id @default(dbgenerated("uuid_generate_v7()")) @db.Uuid
+  status           String    @default("ACTIVE")
+  version          Int       @default(1)
+  createdAt        DateTime  @default(now()) @db.Timestamptz
+  updatedAt        DateTime  @updatedAt @db.Timestamptz
+  tenantId         String    @db.Uuid
+  deletedAt        DateTime? @db.Timestamptz
+  deletedByActorId String?   @db.Uuid
+  createdByActorId String?   @db.Uuid
+  updatedByActorId String?   @db.Uuid
+
+  // Relations
+  tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  // Extras
+  name     String
+  isActive Boolean @default(true)
+
+  @@index([createdAt], type: Brin)
+  @@index([tenantId, status])
+  @@index([tenantId, deletedAt])
+}
+
+model FraudPolicyRule {
+  // BT
+  id               String    @id @default(dbgenerated("uuid_generate_v7()")) @db.Uuid
+  status           String    @default("ACTIVE")
+  version          Int       @default(1)
+  createdAt        DateTime  @default(now()) @db.Timestamptz
+  updatedAt        DateTime  @updatedAt @db.Timestamptz
+  tenantId         String    @db.Uuid
+  deletedAt        DateTime? @db.Timestamptz
+  deletedByActorId String?   @db.Uuid
+  createdByActorId String?   @db.Uuid
+  updatedByActorId String?   @db.Uuid
+
+  // Relations
+  tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  // Extras
+  ruleType  String
+  threshold Decimal? @db.Decimal(15, 2)
+  scope     String?
+
+  @@index([createdAt], type: Brin)
+  @@index([tenantId, status])
+  @@index([tenantId, deletedAt])
+}
+
+model FraudPolicyScope {
+  // BT
+  id               String    @id @default(dbgenerated("uuid_generate_v7()")) @db.Uuid
+  status           String    @default("ACTIVE")
+  version          Int       @default(1)
+  createdAt        DateTime  @default(now()) @db.Timestamptz
+  updatedAt        DateTime  @updatedAt @db.Timestamptz
+  tenantId         String    @db.Uuid
+  deletedAt        DateTime? @db.Timestamptz
+  deletedByActorId String?   @db.Uuid
+  createdByActorId String?   @db.Uuid
+  updatedByActorId String?   @db.Uuid
+
+  // Relations
+  tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  // Extras
+  entityType String
+  entityId   String? @db.Uuid
+
+  @@index([createdAt], type: Brin)
+  @@index([tenantId, status])
+  @@index([tenantId, deletedAt])
+}
+
+model AnomalySignal {
+  // BT
+  id               String    @id @default(dbgenerated("uuid_generate_v7()")) @db.Uuid
+  status           String    @default("ACTIVE")
+  version          Int       @default(1)
+  createdAt        DateTime  @default(now()) @db.Timestamptz
+  updatedAt        DateTime  @updatedAt @db.Timestamptz
+  tenantId         String    @db.Uuid
+  deletedAt        DateTime? @db.Timestamptz
+  deletedByActorId String?   @db.Uuid
+  createdByActorId String?   @db.Uuid
+  updatedByActorId String?   @db.Uuid
+
+  // Relations
+  tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  // Extras
+  signalCode String
+  score      Decimal? @db.Decimal(15, 2)
+
+  @@index([createdAt], type: Brin)
+  @@index([tenantId, status])
+  @@index([tenantId, deletedAt])
+}
+
+model AnomalySignalFeature {
+  // BT
+  id               String    @id @default(dbgenerated("uuid_generate_v7()")) @db.Uuid
+  status           String    @default("ACTIVE")
+  version          Int       @default(1)
+  createdAt        DateTime  @default(now()) @db.Timestamptz
+  updatedAt        DateTime  @updatedAt @db.Timestamptz
+  tenantId         String    @db.Uuid
+  deletedAt        DateTime? @db.Timestamptz
+  deletedByActorId String?   @db.Uuid
+  createdByActorId String?   @db.Uuid
+  updatedByActorId String?   @db.Uuid
+
+  // Relations
+  tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  // Extras
+  featureKey String
+  value      String?
+
+  @@index([createdAt], type: Brin)
+  @@index([tenantId, status])
+  @@index([tenantId, deletedAt])
+}
+
+model AnomalyCase {
+  // BT
+  id               String    @id @default(dbgenerated("uuid_generate_v7()")) @db.Uuid
+  status           String    @default("ACTIVE")
+  version          Int       @default(1)
+  createdAt        DateTime  @default(now()) @db.Timestamptz
+  updatedAt        DateTime  @updatedAt @db.Timestamptz
+  tenantId         String    @db.Uuid
+  deletedAt        DateTime? @db.Timestamptz
+  deletedByActorId String?   @db.Uuid
+  createdByActorId String?   @db.Uuid
+  updatedByActorId String?   @db.Uuid
+
+  // Relations
+  tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  // Extras
+  openedAt    DateTime @db.Timestamptz
+  statusCode  String
+
+  @@index([createdAt], type: Brin)
+  @@index([tenantId, status])
+  @@index([tenantId, deletedAt])
+}
+
+model AnomalyCaseAction {
+  // BT
+  id               String    @id @default(dbgenerated("uuid_generate_v7()")) @db.Uuid
+  status           String    @default("ACTIVE")
+  version          Int       @default(1)
+  createdAt        DateTime  @default(now()) @db.Timestamptz
+  updatedAt        DateTime  @updatedAt @db.Timestamptz
+  tenantId         String    @db.Uuid
+  deletedAt        DateTime? @db.Timestamptz
+  deletedByActorId String?   @db.Uuid
+  createdByActorId String?   @db.Uuid
+  updatedByActorId String?   @db.Uuid
+
+  // Relations
+  tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  // Extras
+  actionCode String
+  notes      String?
+
+  @@index([createdAt], type: Brin)
+  @@index([tenantId, status])
+  @@index([tenantId, deletedAt])
+}
+
+model DelegationGrant {
+  // BT
+  id               String    @id @default(dbgenerated("uuid_generate_v7()")) @db.Uuid
+  status           String    @default("ACTIVE")
+  version          Int       @default(1)
+  createdAt        DateTime  @default(now()) @db.Timestamptz
+  updatedAt        DateTime  @updatedAt @db.Timestamptz
+  tenantId         String    @db.Uuid
+  deletedAt        DateTime? @db.Timestamptz
+  deletedByActorId String?   @db.Uuid
+  createdByActorId String?   @db.Uuid
+  updatedByActorId String?   @db.Uuid
+
+  // Relations
+  tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  // Extras
+  granteeMemberId  String    @db.Uuid
+  capabilityCode   String
+  validFrom        DateTime  @db.Timestamptz
+  validTo          DateTime? @db.Timestamptz
+
+  @@index([createdAt], type: Brin)
+  @@index([tenantId, status])
+  @@index([tenantId, deletedAt])
+}
+
+model DelegationConstraint {
+  // BT
+  id               String    @id @default(dbgenerated("uuid_generate_v7()")) @db.Uuid
+  status           String    @default("ACTIVE")
+  version          Int       @default(1)
+  createdAt        DateTime  @default(now()) @db.Timestamptz
+  updatedAt        DateTime  @updatedAt @db.Timestamptz
+  tenantId         String    @db.Uuid
+  deletedAt        DateTime? @db.Timestamptz
+  deletedByActorId String?   @db.Uuid
+  createdByActorId String?   @db.Uuid
+  updatedByActorId String?   @db.Uuid
+
+  // Relations
+  tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  // Extras
+  constraintType String
+  value          String?
+
+  @@index([createdAt], type: Brin)
+  @@index([tenantId, status])
+  @@index([tenantId, deletedAt])
+}

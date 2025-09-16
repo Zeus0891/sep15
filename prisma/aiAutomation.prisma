@@ -1,0 +1,329 @@
+/// AI & ASSISTED AUTOMATION
+
+model AIPromptTemplate {
+  // BT
+  id               String    @id @default(dbgenerated("uuid_generate_v7()")) @db.Uuid
+  status           String    @default("ACTIVE")
+  version          Int       @default(1)
+  createdAt        DateTime  @default(now()) @db.Timestamptz
+  updatedAt        DateTime  @updatedAt @db.Timestamptz
+  tenantId         String    @db.Uuid
+  deletedAt        DateTime? @db.Timestamptz
+  deletedByActorId String?   @db.Uuid
+  createdByActorId String?   @db.Uuid
+  updatedByActorId String?   @db.Uuid
+
+  // Relations
+  tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  // Extras
+  code     String
+  template String
+
+  @@index([createdAt], type: Brin)
+  @@index([tenantId, status])
+  @@index([tenantId, deletedAt])
+}
+
+model AIJob {
+  // BT
+  id               String    @id @default(dbgenerated("uuid_generate_v7()")) @db.Uuid
+  status           String    @default("ACTIVE")
+  version          Int       @default(1)
+  createdAt        DateTime  @default(now()) @db.Timestamptz
+  updatedAt        DateTime  @updatedAt @db.Timestamptz
+  tenantId         String    @db.Uuid
+  deletedAt        DateTime? @db.Timestamptz
+  deletedByActorId String?   @db.Uuid
+  createdByActorId String?   @db.Uuid
+  updatedByActorId String?   @db.Uuid
+
+  // Relations
+  tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  // Extras
+  jobType    String
+  statusCode String
+
+  @@index([createdAt], type: Brin)
+  @@index([tenantId, status])
+  @@index([tenantId, deletedAt])
+}
+
+model AIJobArtifact {
+  // BT
+  id               String    @id @default(dbgenerated("uuid_generate_v7()")) @db.Uuid
+  status           String    @default("ACTIVE")
+  version          Int       @default(1)
+  createdAt        DateTime  @default(now()) @db.Timestamptz
+  updatedAt        DateTime  @updatedAt @db.Timestamptz
+  tenantId         String    @db.Uuid
+  deletedAt        DateTime? @db.Timestamptz
+  deletedByActorId String?   @db.Uuid
+  createdByActorId String?   @db.Uuid
+  updatedByActorId String?   @db.Uuid
+
+  // Relations
+  tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  // Extras
+  artifactType String
+  fileId       String? @db.Uuid
+
+  @@index([createdAt], type: Brin)
+  @@index([tenantId, status])
+  @@index([tenantId, deletedAt])
+}
+
+model AIInsight {
+  // BT
+  id               String    @id @default(dbgenerated("uuid_generate_v7()")) @db.Uuid
+  status           String    @default("ACTIVE")
+  version          Int       @default(1)
+  createdAt        DateTime  @default(now()) @db.Timestamptz
+  updatedAt        DateTime  @updatedAt @db.Timestamptz
+  tenantId         String    @db.Uuid
+  deletedAt        DateTime? @db.Timestamptz
+  deletedByActorId String?   @db.Uuid
+  createdByActorId String?   @db.Uuid
+  updatedByActorId String?   @db.Uuid
+
+  // Relations
+  tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  // Extras
+  insightType String
+  payload     Json
+
+  @@index([createdAt], type: Brin)
+  @@index([tenantId, status])
+  @@index([tenantId, deletedAt])
+}
+
+model AIInsightFeedback {
+  // BT
+  id               String    @id @default(dbgenerated("uuid_generate_v7()")) @db.Uuid
+  status           String    @default("ACTIVE")
+  version          Int       @default(1)
+  createdAt        DateTime  @default(now()) @db.Timestamptz
+  updatedAt        DateTime  @updatedAt @db.Timestamptz
+  tenantId         String    @db.Uuid
+  deletedAt        DateTime? @db.Timestamptz
+  deletedByActorId String?   @db.Uuid
+  createdByActorId String?   @db.Uuid
+  updatedByActorId String?   @db.Uuid
+
+  // Relations
+  tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  // Extras
+  rating  Int?
+  comment String?
+
+  @@index([createdAt], type: Brin)
+  @@index([tenantId, status])
+  @@index([tenantId, deletedAt])
+}
+
+model AIDocumentIndex {
+  // BT
+  id               String    @id @default(dbgenerated("uuid_generate_v7()")) @db.Uuid
+  status           String    @default("ACTIVE")
+  version          Int       @default(1)
+  createdAt        DateTime  @default(now()) @db.Timestamptz
+  updatedAt        DateTime  @updatedAt @db.Timestamptz
+  tenantId         String    @db.Uuid
+  deletedAt        DateTime? @db.Timestamptz
+  deletedByActorId String?   @db.Uuid
+  createdByActorId String?   @db.Uuid
+  updatedByActorId String?   @db.Uuid
+
+  // Relations
+  tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  // Extras
+  indexName      String
+  embeddingModel String?
+
+  @@index([createdAt], type: Brin)
+  @@index([tenantId, status])
+  @@index([tenantId, deletedAt])
+}
+
+model AIDocumentChunk {
+  // BT
+  id               String    @id @default(dbgenerated("uuid_generate_v7()")) @db.Uuid
+  status           String    @default("ACTIVE")
+  version          Int       @default(1)
+  createdAt        DateTime  @default(now()) @db.Timestamptz
+  updatedAt        DateTime  @updatedAt @db.Timestamptz
+  tenantId         String    @db.Uuid
+  deletedAt        DateTime? @db.Timestamptz
+  deletedByActorId String?   @db.Uuid
+  createdByActorId String?   @db.Uuid
+  updatedByActorId String?   @db.Uuid
+
+  // Relations
+  tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  // Extras
+  content String
+  vector  String? // Bytea as String for now
+
+  @@index([createdAt], type: Brin)
+  @@index([tenantId, status])
+  @@index([tenantId, deletedAt])
+}
+
+model AIEmbedding {
+  // BT
+  id               String    @id @default(dbgenerated("uuid_generate_v7()")) @db.Uuid
+  status           String    @default("ACTIVE")
+  version          Int       @default(1)
+  createdAt        DateTime  @default(now()) @db.Timestamptz
+  updatedAt        DateTime  @updatedAt @db.Timestamptz
+  tenantId         String    @db.Uuid
+  deletedAt        DateTime? @db.Timestamptz
+  deletedByActorId String?   @db.Uuid
+  createdByActorId String?   @db.Uuid
+  updatedByActorId String?   @db.Uuid
+
+  // Relations
+  tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  // Extras
+  ownerType String
+  ownerId   String @db.Uuid
+  vector    String // Bytea as String for now
+
+  @@index([createdAt], type: Brin)
+  @@index([tenantId, status])
+  @@index([tenantId, deletedAt])
+}
+
+model AIPlaybook {
+  // BT
+  id               String    @id @default(dbgenerated("uuid_generate_v7()")) @db.Uuid
+  status           String    @default("ACTIVE")
+  version          Int       @default(1)
+  createdAt        DateTime  @default(now()) @db.Timestamptz
+  updatedAt        DateTime  @updatedAt @db.Timestamptz
+  tenantId         String    @db.Uuid
+  deletedAt        DateTime? @db.Timestamptz
+  deletedByActorId String?   @db.Uuid
+  createdByActorId String?   @db.Uuid
+  updatedByActorId String?   @db.Uuid
+
+  // Relations
+  tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  // Extras
+  name        String
+  description String?
+
+  @@index([createdAt], type: Brin)
+  @@index([tenantId, status])
+  @@index([tenantId, deletedAt])
+}
+
+model AIPlaybookStep {
+  // BT
+  id               String    @id @default(dbgenerated("uuid_generate_v7()")) @db.Uuid
+  status           String    @default("ACTIVE")
+  version          Int       @default(1)
+  createdAt        DateTime  @default(now()) @db.Timestamptz
+  updatedAt        DateTime  @updatedAt @db.Timestamptz
+  tenantId         String    @db.Uuid
+  deletedAt        DateTime? @db.Timestamptz
+  deletedByActorId String?   @db.Uuid
+  createdByActorId String?   @db.Uuid
+  updatedByActorId String?   @db.Uuid
+
+  // Relations
+  tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  // Extras
+  stepNo     Int
+  actionCode String
+
+  @@index([createdAt], type: Brin)
+  @@index([tenantId, status])
+  @@index([tenantId, deletedAt])
+}
+
+model AIAction {
+  // BT
+  id               String    @id @default(dbgenerated("uuid_generate_v7()")) @db.Uuid
+  status           String    @default("ACTIVE")
+  version          Int       @default(1)
+  createdAt        DateTime  @default(now()) @db.Timestamptz
+  updatedAt        DateTime  @updatedAt @db.Timestamptz
+  tenantId         String    @db.Uuid
+  deletedAt        DateTime? @db.Timestamptz
+  deletedByActorId String?   @db.Uuid
+  createdByActorId String?   @db.Uuid
+  updatedByActorId String?   @db.Uuid
+
+  // Relations
+  tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  // Extras
+  actionCode String
+  params     Json?
+
+  @@index([createdAt], type: Brin)
+  @@index([tenantId, status])
+  @@index([tenantId, deletedAt])
+}
+
+model AIActionRun {
+  // BT
+  id               String    @id @default(dbgenerated("uuid_generate_v7()")) @db.Uuid
+  status           String    @default("ACTIVE")
+  version          Int       @default(1)
+  createdAt        DateTime  @default(now()) @db.Timestamptz
+  updatedAt        DateTime  @updatedAt @db.Timestamptz
+  tenantId         String    @db.Uuid
+  deletedAt        DateTime? @db.Timestamptz
+  deletedByActorId String?   @db.Uuid
+  createdByActorId String?   @db.Uuid
+  updatedByActorId String?   @db.Uuid
+
+  // Relations
+  tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  // Extras
+  statusCode  String
+  startedAt   DateTime @db.Timestamptz
+  finishedAt  DateTime? @db.Timestamptz
+  result      Json?
+
+  @@index([createdAt], type: Brin)
+  @@index([tenantId, status])
+  @@index([tenantId, deletedAt])
+}
+
+model AIAssistantProfile {
+  // BT
+  id               String    @id @default(dbgenerated("uuid_generate_v7()")) @db.Uuid
+  status           String    @default("ACTIVE")
+  version          Int       @default(1)
+  createdAt        DateTime  @default(now()) @db.Timestamptz
+  updatedAt        DateTime  @updatedAt @db.Timestamptz
+  tenantId         String    @db.Uuid
+  deletedAt        DateTime? @db.Timestamptz
+  deletedByActorId String?   @db.Uuid
+  createdByActorId String?   @db.Uuid
+  updatedByActorId String?   @db.Uuid
+
+  // Relations
+  tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  // Extras
+  name           String
+  personaConfig  Json?
+
+  @@index([createdAt], type: Brin)
+  @@index([tenantId, status])
+  @@index([tenantId, deletedAt])
+}

@@ -1,0 +1,133 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+/// ==========================
+/// BASE TEMPLATES (for reference)
+/// BG: id String @id @default(dbgenerated("uuid_generate_v7()")) @db.Uuid, status String @default("ACTIVE"), version Int @default(1), createdAt now, updatedAt @updatedAt
+/// BT: BG + tenantId UUID, deletedAt?, deletedByActorId?, createdByActorId?, updatedByActorId?
+/// BH: BT + globalId UUID @unique
+/// Indices: @@index([createdAt], type: Brin) on ALL
+///          @@index([tenantId, status]) and @@index([tenantId, deletedAt]) on Tenant/Hybrid
+///          @@unique([globalId]) on Hybrid
+
+/// SECTION 1: PLATFORM / TENANT
+/// NOTE: PLATFORM / TENANT tables have been moved to platformTenant.prisma
+/// This includes: Tenant, TenantSettings, TenantMetrics, TenantFeatureFlag,
+/// TenantBillingAccount, TenantSubscription, TenantUsageRecord, EncryptionProfile,
+/// DataRetentionPolicy, NumberSequence, DocumentGroup, AuditLog, SignatureEvent
+
+/// SECTION 2: IDENTITY & RBAC
+/// NOTE: IDENTITY & RBAC tables have been moved to identityrbac.prisma
+/// This includes: User, Session, AuthFactor, PasswordResetToken, ApiKey,
+/// UserDevice, Member, MemberSettings, MemberRole, MemberDocument, Role,
+/// RolePermission, Permission, ServiceAccount, ServiceAccountKey,
+/// IdentityProvider, IdentityProviderConnection
+
+/// SECTION 3: HR / WORKFORCE
+/// NOTE: HR / WORKFORCE tables have been moved to hrworkforce.prisma
+/// This includes: Person, PersonName, PersonAddress, PersonContactMethod, PersonDocument,
+/// Worker, Employment, PositionAssignment, JobProfileAssignment, CompensationPlan,
+/// CompensationComponent, PayGroupAssignment, BenefitEnrollment, BenefitDependent,
+/// LeaveOfAbsence, AbsenceBalance, PerformanceReview, PerformanceGoal, Certification,
+/// TrainingEnrollment, Position, PositionBudget, JobProfile, JobFamily, Grade,
+/// PayGroup, PayCalendar, OrgUnit, Department, CostCenter, Location, HolidayCalendar
+
+/// SECTION 4: CRM
+/// NOTE: CRM tables have been moved to crm.prisma
+/// This includes: Account, Contact, AccountAddress, Contract, PriceList,
+/// PriceListItem, Lead, LeadActivity, Opportunity, OpportunityStage,
+/// OpportunityLineItem, Quote, QuoteLineItem, Activity, ActivityAttachment
+
+/// SECTION 5: ESTIMATING / SALES
+/// NOTE: ESTIMATING / SALES tables have been moved to estimatingSales.prisma
+
+/// SECTION 6: PROJECTS & OPERATIONS
+/// NOTE: PROJECTS & OPERATIONS tables have been moved to projectsOperations.prisma
+
+/// SECTION 7: CHANGE ORDERS
+/// NOTE: CHANGE ORDERS tables have been moved to changeOrders.prisma
+
+/// SECTION 8: BILLING & ACCOUNTS RECEIVABLE
+/// NOTE: BILLING & ACCOUNTS RECEIVABLE tables have been moved to billingAR.prisma
+
+/// SECTION 9: PAYMENTS (Cash In / Out)
+/// NOTE: PAYMENTS tables have been moved to payments.prisma
+
+/// SECTION 10: PROCUREMENT & ACCOUNTS PAYABLE
+/// NOTE: PROCUREMENT & ACCOUNTS PAYABLE tables have been moved to procurementAP.prisma
+
+/// SECTION 11: EXPENSES
+/// NOTE: EXPENSES tables have been moved to expenses.prisma
+
+/// SECTION 12: INVENTORY & ASSETS
+/// NOTE: INVENTORY & ASSETS tables have been moved to inventoryAssets.prisma
+
+/// SECTION 13: TIME & PAYROLL
+/// NOTE: TIME & PAYROLL tables have been moved to timePayroll.prisma
+
+/// SECTION 14: APPROVALS & CONTROLS
+/// NOTE: APPROVALS & CONTROLS tables have been moved to approvalsControls.prisma
+
+/// SECTION 15: FRAUDSHIELD & DELEGATIONS
+/// NOTE: FRAUDSHIELD & DELEGATIONS tables have been moved to fraudshieldDelegations.prisma
+
+/// SECTION 16: COMMUNICATION & EXTERNAL ACCESS
+/// NOTE: COMMUNICATION & EXTERNAL ACCESS tables have been moved to communicationExternal.prisma
+
+/// SECTION 17: ACCESS FIREWALL
+/// NOTE: ACCESS FIREWALL tables have been moved to accessFirewall.prisma
+
+/// SECTION 18: AI & ASSISTED AUTOMATION
+/// NOTE: AI & ASSISTED AUTOMATION tables have been moved to aiAutomation.prisma
+
+/// SECTION 19: PROFITABILITY & FORECAST
+/// NOTE: PROFITABILITY & FORECAST tables have been moved to profitabilityForecast.prisma
+
+/// SECTION 20: SCHEDULE INTELLIGENCE
+/// NOTE: SCHEDULE INTELLIGENCE tables have been moved to scheduleIntelligence.prisma
+
+/// SECTION 21: FINANCIAL LEDGER & TAX
+/// NOTE: FINANCIAL LEDGER & TAX tables have been moved to financialLedgerTax.prisma
+
+/// SECTION 22: REPORTING WAREHOUSE
+/// NOTE: REPORTING WAREHOUSE tables have been moved to reportingWarehouse.prisma
+
+/// SECTION 23: ANALYTICS & REPORTING
+/// NOTE: ANALYTICS & REPORTING tables have been moved to analyticsReporting.prisma
+
+/// SECTION 24: INTEGRATIONS
+/// NOTE: INTEGRATIONS tables have been moved to integrations.prisma
+
+/// SECTION 25: MOBILE SYNC / OFFLINE-FIRST
+/// NOTE: MOBILE SYNC / OFFLINE-FIRST tables have been moved to mobileSync.prisma
+
+/// SECTION 26: DOCUMENTS & FILES
+/// NOTE: DOCUMENTS & FILES tables have been moved to documentsFiles.prisma
+
+/// SECTION 27: NOTIFICATIONS & WEBHOOKS
+/// NOTE: NOTIFICATIONS & WEBHOOKS tables have been moved to notificationsWebhooks.prisma
+
+/// SECTION 28: OBSERVABILITY & JOBS
+/// NOTE: OBSERVABILITY & JOBS tables have been moved to observabilityJobs.prisma
+
+/// SECTION 29: PRIVACY & COMPLIANCE
+/// NOTE: PRIVACY & COMPLIANCE tables have been moved to privacyCompliance.prisma
+
+/// SECTION 30: DATA LINEAGE & GOVERNANCE
+/// NOTE: DATA LINEAGE & GOVERNANCE tables have been moved to dataLineageGovernance.prisma
+
+/// SECTION 31: SETTINGS / CATALOGS
+/// NOTE: SETTINGS / CATALOGS tables have been moved to settingsCatalogs.prisma

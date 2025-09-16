@@ -1,0 +1,210 @@
+// ========================================
+// SETTINGS / CATALOGS
+// ========================================
+// 
+// This file contains all [Global] catalog tables that are shared across all tenants.
+// These tables use BASE_GLOBAL (BG) template:
+// - id (UUID v7)
+// - status (enum ServiceStatus, default ACTIVE) 
+// - version (int, default 1)
+// - createdAt (timestamptz now)
+// - updatedAt (timestamptz @updatedAt)
+//
+// All tables are [Global] scope - no tenantId or tenant relations.
+// These are reference data catalogs used by all tenants.
+
+model UnitOfMeasure {
+  // BG
+  id        String   @id @default(dbgenerated("uuid_generate_v7()")) @db.Uuid
+  status    String   @default("ACTIVE")
+  version   Int      @default(1)
+  createdAt DateTime @default(now()) @db.Timestamptz
+  updatedAt DateTime @updatedAt @db.Timestamptz
+
+  // Extras
+  code String
+  name String
+
+  @@index([createdAt], type: Brin)
+}
+
+model CostCode {
+  // BG
+  id        String   @id @default(dbgenerated("uuid_generate_v7()")) @db.Uuid
+  status    String   @default("ACTIVE")
+  version   Int      @default(1)
+  createdAt DateTime @default(now()) @db.Timestamptz
+  updatedAt DateTime @updatedAt @db.Timestamptz
+
+  // Extras
+  code String
+  name String
+
+  @@index([createdAt], type: Brin)
+}
+
+model CostCategory {
+  // BG
+  id        String   @id @default(dbgenerated("uuid_generate_v7()")) @db.Uuid
+  status    String   @default("ACTIVE")
+  version   Int      @default(1)
+  createdAt DateTime @default(now()) @db.Timestamptz
+  updatedAt DateTime @updatedAt @db.Timestamptz
+
+  // Extras
+  code String
+  name String
+
+  @@index([createdAt], type: Brin)
+}
+
+model WorkType {
+  // BG
+  id        String   @id @default(dbgenerated("uuid_generate_v7()")) @db.Uuid
+  status    String   @default("ACTIVE")
+  version   Int      @default(1)
+  createdAt DateTime @default(now()) @db.Timestamptz
+  updatedAt DateTime @updatedAt @db.Timestamptz
+
+  // Extras
+  code String
+  name String
+
+  @@index([createdAt], type: Brin)
+}
+
+model ProjectType {
+  // BG
+  id        String   @id @default(dbgenerated("uuid_generate_v7()")) @db.Uuid
+  status    String   @default("ACTIVE")
+  version   Int      @default(1)
+  createdAt DateTime @default(now()) @db.Timestamptz
+  updatedAt DateTime @updatedAt @db.Timestamptz
+
+  // Extras
+  code String
+  name String
+
+  @@index([createdAt], type: Brin)
+}
+
+model ServiceType {
+  // BG
+  id        String   @id @default(dbgenerated("uuid_generate_v7()")) @db.Uuid
+  status    String   @default("ACTIVE")
+  version   Int      @default(1)
+  createdAt DateTime @default(now()) @db.Timestamptz
+  updatedAt DateTime @updatedAt @db.Timestamptz
+
+  // Extras
+  code String
+  name String
+
+  @@index([createdAt], type: Brin)
+}
+
+model Region {
+  // BG
+  id        String   @id @default(dbgenerated("uuid_generate_v7()")) @db.Uuid
+  status    String   @default("ACTIVE")
+  version   Int      @default(1)
+  createdAt DateTime @default(now()) @db.Timestamptz
+  updatedAt DateTime @updatedAt @db.Timestamptz
+
+  // Extras
+  code String
+  name String
+
+  @@index([createdAt], type: Brin)
+}
+
+model Country {
+  // BG
+  id        String   @id @default(dbgenerated("uuid_generate_v7()")) @db.Uuid
+  status    String   @default("ACTIVE")
+  version   Int      @default(1)
+  createdAt DateTime @default(now()) @db.Timestamptz
+  updatedAt DateTime @updatedAt @db.Timestamptz
+
+  // Extras
+  code String
+  name String
+
+  @@index([createdAt], type: Brin)
+}
+
+model StateProvince {
+  // BG
+  id        String   @id @default(dbgenerated("uuid_generate_v7()")) @db.Uuid
+  status    String   @default("ACTIVE")
+  version   Int      @default(1)
+  createdAt DateTime @default(now()) @db.Timestamptz
+  updatedAt DateTime @updatedAt @db.Timestamptz
+
+  // Extras
+  code        String
+  name        String
+  countryCode String
+
+  @@index([createdAt], type: Brin)
+}
+
+model PaymentMethod {
+  // BG
+  id        String   @id @default(dbgenerated("uuid_generate_v7()")) @db.Uuid
+  status    String   @default("ACTIVE")
+  version   Int      @default(1)
+  createdAt DateTime @default(now()) @db.Timestamptz
+  updatedAt DateTime @updatedAt @db.Timestamptz
+
+  // Extras
+  code String
+  name String
+
+  @@index([createdAt], type: Brin)
+}
+
+model PaymentGateway {
+  // BG
+  id        String   @id @default(dbgenerated("uuid_generate_v7()")) @db.Uuid
+  status    String   @default("ACTIVE")
+  version   Int      @default(1)
+  createdAt DateTime @default(now()) @db.Timestamptz
+  updatedAt DateTime @updatedAt @db.Timestamptz
+
+  // Extras
+  code String
+  name String
+
+  @@index([createdAt], type: Brin)
+}
+
+model Label {
+  // BG
+  id        String   @id @default(dbgenerated("uuid_generate_v7()")) @db.Uuid
+  status    String   @default("ACTIVE")
+  version   Int      @default(1)
+  createdAt DateTime @default(now()) @db.Timestamptz
+  updatedAt DateTime @updatedAt @db.Timestamptz
+
+  // Extras
+  code String
+  name String
+
+  @@index([createdAt], type: Brin)
+}
+
+model FileTag {
+  // BG
+  id        String   @id @default(dbgenerated("uuid_generate_v7()")) @db.Uuid
+  status    String   @default("ACTIVE")
+  version   Int      @default(1)
+  createdAt DateTime @default(now()) @db.Timestamptz
+  updatedAt DateTime @updatedAt @db.Timestamptz
+
+  // Extras
+  code String
+  name String
+
+  @@index([createdAt], type: Brin)
+}

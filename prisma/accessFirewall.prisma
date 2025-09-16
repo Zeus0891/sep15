@@ -1,0 +1,160 @@
+// ========================================
+// ACCESS FIREWALL
+// ========================================
+
+model ExternalDataPolicy {
+  // BT
+  id               String    @id @default(dbgenerated("uuid_generate_v7()")) @db.Uuid
+  status           String    @default("ACTIVE")
+  version          Int       @default(1)
+  createdAt        DateTime  @default(now()) @db.Timestamptz
+  updatedAt        DateTime  @updatedAt @db.Timestamptz
+  tenantId         String    @db.Uuid
+  deletedAt        DateTime? @db.Timestamptz
+  deletedByActorId String?   @db.Uuid
+  createdByActorId String?   @db.Uuid
+  updatedByActorId String?   @db.Uuid
+
+  // Relations
+  tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  // Extras
+  policyName      String
+  policyType      String // "BLOCK", "ALLOW", "MONITOR"
+  description     String?
+  isActive        Boolean @default(true)
+  priority        Int     @default(0)
+  dataClassifiers String[] // Array of data classification types
+  actions         String[] // Actions to take when policy triggers
+  conditions      String?  // JSON conditions for policy matching
+  externalSystems String[] // External systems this policy applies to
+
+  @@index([createdAt], type: Brin)
+  @@index([tenantId, status])
+  @@index([tenantId, deletedAt])
+  @@index([policyType])
+  @@index([isActive])
+  @@index([priority])
+}
+
+model RedactionRule {
+  // BT
+  id               String    @id @default(dbgenerated("uuid_generate_v7()")) @db.Uuid
+  status           String    @default("ACTIVE")
+  version          Int       @default(1)
+  createdAt        DateTime  @default(now()) @db.Timestamptz
+  updatedAt        DateTime  @updatedAt @db.Timestamptz
+  tenantId         String    @db.Uuid
+  deletedAt        DateTime? @db.Timestamptz
+  deletedByActorId String?   @db.Uuid
+  createdByActorId String?   @db.Uuid
+  updatedByActorId String?   @db.Uuid
+
+  // Relations
+  tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  // Extras
+  ruleName        String
+  description     String?
+  isActive        Boolean @default(true)
+  priority        Int     @default(0)
+  dataTypes       String[] // Types of data to redact
+  redactionMethod String   // "MASK", "HASH", "REMOVE", "REPLACE"
+  replacementText String?  // Text to use for replacement method
+  conditions      String?  // JSON conditions for when to apply redaction
+  exemptRoles     String[] // Roles that are exempt from redaction
+
+  @@index([createdAt], type: Brin)
+  @@index([tenantId, status])
+  @@index([tenantId, deletedAt])
+  @@index([isActive])
+  @@index([priority])
+  @@index([redactionMethod])
+}
+
+model WatermarkPolicy {
+  // BT
+  id               String    @id @default(dbgenerated("uuid_generate_v7()")) @db.Uuid
+  status           String    @default("ACTIVE")
+  version          Int       @default(1)
+  createdAt        DateTime  @default(now()) @db.Timestamptz
+  updatedAt        DateTime  @updatedAt @db.Timestamptz
+  tenantId         String    @db.Uuid
+  deletedAt        DateTime? @db.Timestamptz
+  deletedByActorId String?   @db.Uuid
+  createdByActorId String?   @db.Uuid
+  updatedByActorId String?   @db.Uuid
+
+  // Relations
+  tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  // Extras
+  policyName     String
+  description    String?
+  isActive       Boolean @default(true)
+  priority       Int     @default(0)
+  watermarkType  String  // "TEXT", "IMAGE", "METADATA"
+  watermarkText  String?
+  watermarkImage String? // URL or base64 encoded image
+  position       String? // Position for watermark placement
+  opacity        Float?  @default(0.5)
+  fontSize       Int?
+  fontColor      String?
+  documentTypes  String[] // Document types this applies to
+  conditions     String?  // JSON conditions for when to apply watermark
+
+  @@index([createdAt], type: Brin)
+  @@index([tenantId, status])
+  @@index([tenantId, deletedAt])
+  @@index([isActive])
+  @@index([priority])
+  @@index([watermarkType])
+}
+
+model ExternalShareAudit {
+  // BT
+  id               String    @id @default(dbgenerated("uuid_generate_v7()")) @db.Uuid
+  status           String    @default("ACTIVE")
+  version          Int       @default(1)
+  createdAt        DateTime  @default(now()) @db.Timestamptz
+  updatedAt        DateTime  @updatedAt @db.Timestamptz
+  tenantId         String    @db.Uuid
+  deletedAt        DateTime? @db.Timestamptz
+  deletedByActorId String?   @db.Uuid
+  createdByActorId String?   @db.Uuid
+  updatedByActorId String?   @db.Uuid
+
+  // Relations
+  tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  // Extras
+  shareId         String    @db.Uuid
+  userId          String    @db.Uuid
+  recipientEmail  String?
+  recipientDomain String?
+  documentId      String?   @db.Uuid
+  documentName    String?
+  shareType       String    // "EMAIL", "LINK", "DOWNLOAD", "VIEW"
+  shareMethod     String    // "MANUAL", "AUTOMATIC", "SCHEDULED"
+  accessLevel     String    // "READ", "WRITE", "ADMIN"
+  expiresAt       DateTime? @db.Timestamptz
+  accessedAt      DateTime? @db.Timestamptz
+  downloadedAt    DateTime? @db.Timestamptz
+  ipAddress       String?
+  userAgent       String?
+  geoLocation     String?
+  riskScore       Float?    @default(0.0)
+  violations      String[]  // Array of policy violations detected
+  actionTaken     String?   // Action taken due to violations
+
+  @@index([createdAt], type: Brin)
+  @@index([tenantId, status])
+  @@index([tenantId, deletedAt])
+  @@index([shareId])
+  @@index([userId])
+  @@index([documentId])
+  @@index([shareType])
+  @@index([accessedAt])
+  @@index([expiresAt])
+  @@index([riskScore])
+}
